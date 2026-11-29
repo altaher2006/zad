@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #10213d;
+}
+
+header {
+  background: #0b1930;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ffd400;
+}
+
+.logo small {
+  font-size: 13px;
+  color: white;
+}
+
+main {
+  padding: 18px 15px 100px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #10264b, #24518b);
+  color: white;
+  padding: 25px;
+  border-radius: 25px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.welcome p {
+  line-height: 1.9;
+  color: #dce8fa;
+}
+
+.btn {
+  border: 0;
+  border-radius: 30px;
+  background: #ffd400;
+  color: #10213d;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+h2 {
+  margin: 22px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid #e3e8f0;
+  border-radius: 20px;
+  padding: 18px 14px;
+  text-align: right;
+  min-height: 155px;
+  cursor: pointer;
+}
+
+.card:active {
+  transform: scale(.98);
+}
+
+.card .icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #52627a;
+  line-height: 1.7;
+}
+
+.programming {
+  background: #e4efff;
+}
+
+.english {
+  background: #f1e5ff;
+}
+
+.islamic {
+  background: #dcf8ed;
+}
+
+.university {
+  background: #fff3cc;
+}
+
+.box {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.box button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #edf2f9;
+  border-radius: 13px;
+  padding: 15px;
+  margin-top: 10px;
+  text-align: right;
+  font-size: 16px;
+  cursor: pointer;
+  color: #10213d;
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0b1930;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px;
+}
+
+.nav button {
+  background: none;
+  border: 0;
+  color: #c5cfdd;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nav button.active {
+  color: #ffd400;
+}
+
+.nav span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+@media (min-width: 700px) {
+  main {
+    max-width: 750px;
+  }
+  }
