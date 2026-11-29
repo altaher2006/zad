@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زاد | ZAD</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#10213d}
+header{background:#0b1930;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#ffd400}
+.logo small{font-size:13px;color:white}
+main{padding:18px 15px 100px;max-width:750px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.welcome{background:linear-gradient(135deg,#10264b,#24518b);color:white;padding:25px;border-radius:25px;margin-bottom:25px}
+.welcome h1{font-size:27px;margin:12px 0}
+.welcome p{line-height:1.9;color:#dce8fa}
+.btn{border:0;border-radius:30px;background:#ffd400;color:#10213d;padding:14px 24px;font-size:16px;font-weight:bold;margin-top:18px;cursor:pointer}
+h2{margin:22px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid #e3e8f0;border-radius:20px;padding:18px 14px;text-align:right;min-height:155px;cursor:pointer}
+.card:active{transform:scale(.98)}
+.card .icon{font-size:30px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:13px;color:#52627a;line-height:1.7}
+.programming{background:#e4efff}
+.english{background:#f1e5ff}
+.islamic{background:#dcf8ed}
+.university{background:#fff3cc}
+.box{background:white;border-radius:18px;padding:18px;margin-top:15px}
+.box button{display:block;width:100%;border:0;background:#edf2f9;border-radius:13px;padding:15px;margin-top:10px;text-align:right;font-size:16px;cursor:pointer;color:#10213d}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1930;display:flex;justify-content:space-around;padding:12px 3px}
+.nav button{background:none;border:0;color:#c5cfdd;font-size:12px;cursor:pointer}
+.nav button.active{color:#ffd400}
+.nav span{display:block;font-size:22px;margin-bottom:5px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">زاد <small>ZAD 📖</small></div>
+  <div id="user">أهلاً بك</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="welcome">
+    <p>أهلاً بعودتك</p>
+    <h1>مرحباً بك في زاد</h1>
+    <p>زادك في العلم، زادك في الحياة.</p>
+    <p>اختر مجالاً وابدأ رحلتك من حيث توقفت.</p>
+    <button class="btn" onclick="go('fields')">ابدأ التعلم</button>
+  </div>
+
+  <h2>مجالات زاد</h2>
+  <div class="grid">
+    <button class="card programming" onclick="field('programming')">
+      <div class="icon">💻</div><h3>البرمجة</h3>
+      <p>اكتب .. طور .. ابتكر</p>
+    </button>
+    <button class="card english" onclick="field('english')">
+      <div class="icon">🌐</div><h3>اللغة الإنجليزية</h3>
+      <p>تعلم .. تواصل .. تطور</p>
+    </button>
+    <button class="card islamic" onclick="field('islamic')">
+      <div class="icon">🌙</div><h3>التعليم الإسلامي</h3>
+      <p>تعلم دينك وازدد معرفة</p>
+    </button>
+    <button class="card university" onclick="field('university')">
+      <div class="icon">🎓</div><h3>المقررات الجامعية</h3>
+      <p>نظم دراستك وحقق أهدافك</p>
+    </button>
+  </div>
+</section>
+
+<section id="fields" class="page">
+  <h2>مجالات التعلم</h2>
+  <div class="grid">
+    <button class="card programming" onclick="field('programming')"><div class="icon">💻</div><h3>البرمجة</h3></button>
+    <button class="card english" onclick="field('english')"><div class="icon">🌐</div><h3>الإنجليزية</h3></button>
+    <button class="card islamic" onclick="field('islamic')"><div class="icon">🌙</div><h3>التعليم الإسلامي</h3></button>
+    <button class="card university" onclick="field('university')"><div class="icon">🎓</div><h3>المقررات الجامعية</h3></button>
+  </div>
+</section>
+
+<section id="detail" class="page">
+  <button class="btn" onclick="go('fields')">← رجوع للمجالات</button>
+  <h2 id="fieldTitle"></h2>
+  <p id="fieldDesc"></p>
+  <div class="box" id="fieldItems"></div>
+</section>
+
+<section id="achievements" class="page">
+  <h2>🏆 إنجازاتي</h2>
+  <div class="box">
+    <h3>رحلتك التعليمية تبدأ هنا</h3>
+    <p>ستظهر إنجازاتك وتقدمك الحقيقي مع استمرار التعلم.</p>
+    <p style="margin-top:15px">⭐ نقاط زاد: <b id="xp">0</b></p>
+  </div>
+</section>
+
+<section id="account" class="page">
+  <h2>👤 حسابي</h2>
+  <div class="box">
+    <p id="accountName">طالب زاد</p>
+    <button class="btn" onclick="setName()">تغيير الاسم</button>
+    <button class="btn" onclick="about()">عن زاد</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+<button class="active" onclick="go('home',this)"><span>⌂</span>الرئيسية</button>
+<button onclick="go('fields',this)"><span>▦</span>المجالات</button>
+<button onclick="go('achievements',this)"><span>🏆</span>إنجازاتي</button>
+<button onclick="go('account',this)"><span>👤</span>حسابي</button>
+</nav>
+
+<script>
+const data={
+programming:{title:"💻 البرمجة",desc:"تعلم البرمجة من الصفر بالتدرج.",items:["مدخل إلى البرمجة","لغات البرمجة","Python","Java","Kotlin","قواعد البيانات و SQL"]},
+english:{title:"🌐 اللغة الإنجليزية",desc:"طور لغتك الإنجليزية خطوة بخطوة.",items:["المفردات","القواعد","المحادثة","الاستماع","النطق","مصطلحات نظم المعلومات"]},
+islamic:{title:"🌙 التعليم الإسلامي",desc:"تعلم من مصادر إسلامية موثوقة.",items:["القرآن الكريم","التفسير","العقيدة والتوحيد","الحديث","الفقه والعبادات","السيرة"]},
+university:{title:"🎓 المقررات الجامعية",desc:"نظم مقرراتك وملفاتك ومهامك.",items:["مقرراتي","المحاضرات","ملفات الدكتور","الواجبات","الامتحانات","الجدول الدراسي"]}
+};
+
+function go(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(btn){
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+ }
+ window.scrollTo(0,0);
+}
+
+function field(id){
+ const f=data[id];
+ document.getElementById("fieldTitle").textContent=f.title;
+ document.getElementById("fieldDesc").textContent=f.desc;
+ const list=document.getElementById("fieldItems");
+ list.innerHTML="";
+ f.items.forEach(item=>{
+  const b=document.createElement("button");
+  b.textContent=item;
+  b.onclick=()=>alert("القسم: "+item+"\nسيتم بناء محتواه في الخطوات القادمة بإذن الله.");
+  list.appendChild(b);
+ });
+ go("detail");
+}
+
+function setName(){
+ const n=prompt("اكتب الاسم الذي تريد ظهوره:");
+ if(n&&n.trim()){
+  localStorage.setItem("zadName",n.trim());
+  showName();
+ }
+}
+function showName(){
+ const n=localStorage.getItem("zadName");
+ if(n){
+  document.getElementById("user").textContent=n;
+  document.getElementById("accountName").textContent=n;
+ }
+}
+function about(){
+ alert("زاد | ZAD\\nزادك في العلم، زادك في الحياة\\nDesigned & Founded by ALT");
+}
+showName();
+</script>
+
+</body>
+    </html>
